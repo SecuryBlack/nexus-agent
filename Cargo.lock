@@ -1643,7 +1643,7 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 
 [[package]]
 name = "nexus-agent"
-version = "0.2.24"
+version = "0.2.25"
 dependencies = [
  "anyhow",
  "dotenvy",
@@ -2756,8 +2756,8 @@ dependencies = [
 
 [[package]]
 name = "sb-agent-core"
-version = "0.4.3"
-source = "git+https://github.com/SecuryBlack/sb-agent-core.git?tag=v0.4.3#b1e8653453f3e4b839f6c94c676b9a072f1ae10b"
+version = "0.4.4"
+source = "git+https://github.com/SecuryBlack/sb-agent-core.git?tag=v0.4.4#449aa267d55dca24b4e329b4e0756e391d3ba2e6"
 dependencies = [
  "base64 0.22.1",
  "crossterm 0.28.1",
