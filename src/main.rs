@@ -17,6 +17,8 @@ use tunnel::TunnelClient;
 /// self_update), y así no puede deducir el proveedor: tonic 0.12 construye
 /// la config TLS del túnel sin proveedor y el proceso entra en pánico (0.2.20).
 /// Fijamos ring; si ya hay uno instalado, nos vale.
+// rustls 0.23.48 lo marca obsoleto solo por no tener intercambio poscuántico.
+#[allow(deprecated)]
 fn install_crypto_provider() {
     let _ = rustls::crypto::ring::default_provider().install_default();
 }
