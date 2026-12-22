@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.26] - 2026-12-22
+
+### Fixed
+- **Linux compatibility**: Linux binaries need glibc 2.17 or later (built with cargo-zigbuild, as OxiPulse does since 0.4.1). They previously needed the glibc of the build machine, so the agent did not start on Debian 12 and systemd kept restarting it (`GLIBC_2.38 not found`). Local agents such as OxiPulse kept running, but their data never reached SecuryBlack.
+
 ## [0.2.25] - 2026-12-19
 
 ### Security
