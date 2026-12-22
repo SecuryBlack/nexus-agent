@@ -170,10 +170,9 @@ mkdir -p "$INSTALL_DIR"
 mkdir -p "$CONFIG_DIR"
 chmod 700 "$CONFIG_DIR"
 
-if systemctl is-active --quiet securyblack-agent 2>/dev/null; then
-    sb_info "Deteniendo servicio securyblack-agent previo..."
-    systemctl stop securyblack-agent || true
-fi
+# El servicio que ya corre no se para aquí: si algo falla más abajo, el servidor
+# sigue conectado con la versión que tenía. `install` cambia el binario con el
+# proceso en marcha y sb_enable_start_service lo reinicia al final.
 
 # El release.yml (compartido vía sb-agent-core) empaqueta el binario en un
 # .tar.gz, no lo publica suelto. La versión anterior de este script descargaba
