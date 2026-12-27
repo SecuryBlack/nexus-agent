@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **Linux installer**: reinstalling no longer stops the running agent before the download. If the installation fails halfway, the server stays connected with the version it had; before, it was left disconnected until someone started the service by hand.
+
 ## [0.2.27] - 2026-12-22
 
 ### Security
