@@ -211,7 +211,7 @@ if $INSTALL_OXIPULSE; then
         sb_resync_token /etc/oxipulse/config.toml oxipulse
     else
         # Invocar instalador oficial de OxiPulse en modo local_agent
-        OXI_URL="https://install.oxipulse.dev"
+        OXI_URL="https://install.securyblack.com/oxipulse"
         if curl -fsSL "$OXI_URL" &>/dev/null; then
             sb_info "Invocando instalador oficial de OxiPulse ..."
             if bash -c "$(curl -fsSL $OXI_URL)" -- --mode local_agent --token "$TOKEN"; then
@@ -231,7 +231,7 @@ if $INSTALL_FERROSENTRY; then
         sb_warn "FerroSentry parece estar ya instalado. Saltando."
         sb_resync_token /etc/ferro-sentry/config.toml ferro-sentry
     else
-        FS_URL="https://install.ferrosentry.dev"
+        FS_URL="https://install.securyblack.com/ferrosentry"
         if curl -fsSL "$FS_URL" &>/dev/null; then
             sb_info "Invocando instalador oficial de FerroSentry ..."
             if bash -c "$(curl -fsSL $FS_URL)" -- --mode agent --endpoint "http://localhost:4317" --token "$TOKEN"; then
@@ -246,8 +246,23 @@ if $INSTALL_FERROSENTRY; then
 fi
 
 if $INSTALL_CUPRAFLOW; then
-    sb_warn "CupraFlow no publica todavía build para Linux (su release.yml solo compila Windows)."
-    sb_warn "Sáltalo por ahora o instálalo manualmente cuando exista un target Linux."
+    sb_info "Instalando CupraFlow"
+    if command -v cupraflow &>/dev/null || [[ -f /etc/cupraflow/config.toml ]]; then
+        sb_warn "CupraFlow parece estar ya instalado. Saltando."
+        sb_resync_token /etc/cupraflow/config.toml cupraflow
+    else
+        CU_URL="https://install.securyblack.com/cupraflow"
+        if curl -fsSL "$CU_URL" &>/dev/null; then
+            sb_info "Invocando instalador oficial de CupraFlow ..."
+            if bash -c "$(curl -fsSL $CU_URL)" -- --token "$TOKEN"; then
+                sb_success "CupraFlow instalado."
+            else
+                sb_warn "Falló el instalador de CupraFlow. Instálalo manualmente; el resto sigue."
+            fi
+        else
+            sb_warn "No se pudo contactar el instalador de CupraFlow. Instálalo manualmente."
+        fi
+    fi
 fi
 
 if $INSTALL_CROMOFORGE; then
@@ -256,7 +271,7 @@ if $INSTALL_CROMOFORGE; then
         sb_warn "CromoForge parece estar ya instalado. Saltando."
         sb_resync_token /etc/cromoforge/config.toml cromoforge
     else
-        CF_URL="https://install.cromoforge.dev"
+        CF_URL="https://install.securyblack.com/cromoforge"
         if curl -fsSL "$CF_URL" &>/dev/null; then
             sb_info "Invocando instalador oficial de CromoForge ..."
             if bash -c "$(curl -fsSL $CF_URL)" -- --token "$TOKEN"; then
@@ -276,7 +291,7 @@ if $INSTALL_TITANVAULT; then
         sb_warn "TitanVault parece estar ya instalado. Saltando."
         # Sin sb_resync_token: TitanVault verifica con el token de Nexus.
     else
-        TV_URL="https://install.titanvault.dev"
+        TV_URL="https://install.securyblack.com/titanvault"
         if curl -fsSL "$TV_URL" &>/dev/null; then
             sb_info "Invocando instalador oficial de TitanVault ..."
             if bash -c "$(curl -fsSL $TV_URL)"; then
