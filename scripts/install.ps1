@@ -160,7 +160,7 @@ try {
     if ($installOxiPulse) {
         Write-Host "`n=== Instalando OxiPulse ===" -ForegroundColor Cyan
         try {
-            $oxiPulseUrl = "https://install.oxipulse.dev"
+            $oxiPulseUrl = "https://install.securyblack.com/oxipulse"
             $oxiScript = Invoke-RestMethod -Uri $oxiPulseUrl -UseBasicParsing
             $sb = [scriptblock]::Create($oxiScript)
             & $sb -Token $Token -Mode "local_agent"
@@ -174,7 +174,7 @@ try {
     if ($installFerroSentry) {
         Write-Host "`n=== Instalando FerroSentry ===" -ForegroundColor Cyan
         try {
-            $fsUrl = "https://install.ferrosentry.dev"
+            $fsUrl = "https://install.securyblack.com/ferrosentry"
             $fsScript = Invoke-RestMethod -Uri $fsUrl -UseBasicParsing
             $sb = [scriptblock]::Create($fsScript)
             & $sb -Token $Token -Mode "agent" -Endpoint "http://localhost:4317"
@@ -188,7 +188,7 @@ try {
     if ($installCupraFlow) {
         Write-Host "`n=== Instalando CupraFlow ===" -ForegroundColor Cyan
         try {
-            $cfUrl = "https://raw.githubusercontent.com/securyblack/cupra-flow/main/scripts/install.ps1"
+            $cfUrl = "https://install.securyblack.com/cupraflow/windows"
             $cfScript = Invoke-RestMethod -Uri $cfUrl -UseBasicParsing
             Invoke-Expression $cfScript
             Write-SbSuccess "CupraFlow instalado."
@@ -201,7 +201,7 @@ try {
     if ($installCromoForge) {
         Write-Host "`n=== Instalando CromoForge ===" -ForegroundColor Cyan
         try {
-            $crUrl = "https://install.cromoforge.dev/windows"
+            $crUrl = "https://install.securyblack.com/cromoforge/windows"
             $crScript = Invoke-RestMethod -Uri $crUrl -UseBasicParsing
             $sb = [scriptblock]::Create($crScript)
             & $sb -Token $Token
@@ -215,7 +215,7 @@ try {
     if ($installTitanVault) {
         Write-Host "`n=== Instalando TitanVault ===" -ForegroundColor Cyan
         try {
-            $tvUrl = "https://install.titanvault.dev"
+            $tvUrl = "https://install.securyblack.com/titanvault"
             $tvScript = Invoke-RestMethod -Uri $tvUrl -UseBasicParsing
             $sb = [scriptblock]::Create($tvScript)
             & $sb
